@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Practice - 238 Questions | Business Management & Quality</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-area {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option input {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 8px;
+            margin-top: 30px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .q-num {
+            text-align: center;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .q-num:hover {
+            background: #dee2e6;
+            transform: scale(1.05);
+        }
+
+        .q-num.answered {
+            background: #28a745;
+            color: white;
+        }
+
+        .q-num.current {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            transform: scale(1.05);
+        }
+
+        .result-area {
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4edda;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result-area h3 {
+            margin-bottom: 15px;
+            color: #155724;
+        }
+
+        .result-area p {
+            margin: 8px 0;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .question-nav {
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            }
+
+            .option label {
+                font-size: 0.9em;
+            }
+
+            button {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 MCQ Practice Platform</h1>
+        <div class="subtitle">Total Questions: 238 | Business Management, Quality, Supply Chain & HR</div>
+        
+        <div class="stats">
+            <div>📖 Question <span id="currentQ">1</span> of <span id="totalQ">238</span></div>
+            <div>✅ Answered: <span id="answeredCount">0</span>/238</div>
+            <div>⭐ Score: <span id="scorePercent">0</span>%</div>
+        </div>
+
+        <div class="question-area">
+            <div class="question-text" id="questionText">Loading...</div>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn-secondary" onclick="previousQuestion()">◀ Previous</button>
+            <button class="btn-primary" onclick="nextQuestion()">Next ▶</button>
+            <button class="btn-success" onclick="showResults()">📊 Submit & See Results</button>
+            <button class="btn-danger" onclick="resetQuiz()">🔄 Reset All</button>
+        </div>
+
+        <div class="question-nav" id="questionNav"></div>
+        
+        <div class="result-area" id="resultArea"></div>
+    </div>
+
+    <script>
+        // ============= COMPLETE DATABASE OF 238 QUESTIONS =============
+        const questions = [];
+
+        function addQuestion(id, text, options, correct) {
+            questions.push({
+                id: id,
+                text: text,
+                options: options,
+                correct: correct,
+                userAnswer: null
+            });
+        }
+
+        // ALL 238 QUESTIONS FROM YOUR DATA
+        addQuestion(1, "Customer satisfaction means:", ["A. Meeting or exceeding customer expectations", "B. Ignoring customer needs", "C. Reducing product quality", "D. Avoiding feedback"], "A");
+        addQuestion(2, "Satisfied customers are more likely to:", ["A. Stop buying products", "B. Become loyal customers", "C. Complain always", "D. Switch immediately"], "B");
+        addQuestion(3, "Customer satisfaction helps companies to gain:", ["A. More confusion", "B. Higher complaints", "C. Lower sales", "D. Competitive advantage"], "D");
+        addQuestion(4, "One way to measure customer satisfaction is:", ["A. Ignoring reviews", "B. Random guessing", "C. Customer feedback", "D. Reducing communication"], "C");
+        addQuestion(5, "High customer satisfaction usually results in:", ["A. Repeat purchases", "B. Business losses", "C. Reduced loyalty", "D. Poor reputation"], "A");
+        addQuestion(6, "Customer satisfaction improves:", ["A. Brand image", "B. Company losses", "C. Production delays", "D. Employee turnover"], "A");
+        addQuestion(7, "Which factor strongly affects customer satisfaction?", ["A. Product quality", "B. Random pricing", "C. Ignoring service", "D. Poor communication"], "A");
+        addQuestion(8, "Customer complaints should be:", ["A. Delayed", "B. Ignored", "C. Handled quickly and properly", "D. Deleted"], "C");
+        addQuestion(9, "Satisfied customers often provide:", ["A. Complaints only", "B. Negative marketing", "C. No feedback", "D. Positive word-of-mouth"], "D");
+        addQuestion(10, "Customer satisfaction helps organizations to:", ["A. Lose customers", "B. Retain customers", "C. Avoid markets", "D. Reduce quality"], "B");
+        addQuestion(11, "Good customer service leads to:", ["A. Higher customer satisfaction", "B. Customer dissatisfaction", "C. Lower demand", "D. Business closure"], "A");
+        addQuestion(12, "Companies focusing on customers are usually:", ["A. More competitive", "B. Less successful", "C. Unstable", "D. Unorganized"], "A");
+        addQuestion(13, "Customer satisfaction contributes to:", ["A. Business growth", "B. Business decline", "C. Reduced sales", "D. Market loss"], "A");
+        addQuestion(14, "Understanding customer needs helps in:", ["A. Ignoring feedback", "B. Reducing product quality", "C. Improving products and services", "D. Avoiding innovation"], "C");
+        addQuestion(15, "Customer satisfaction is important because it:", ["A. Stops growth", "B. Creates confusion", "C. Reduces trust", "D. Builds long-term relationships"], "D");
+        addQuestion(16, "ERP stands for", ["A. Electronic Resource Program", "B. Enterprise Resource Planning", "C. Enterprise Result Planning", "D. Enterprise Resource Process"], "B");
+        addQuestion(17, "ERP systems are mainly used to", ["A. Integrate business processes", "B. Play games", "C. Design graphics", "D. Browse internet"], "A");
+        addQuestion(18, "Which is a popular ERP software", ["A. MS Paint", "B. SAP", "C. Notepad", "D. Calculator"], "B");
+        addQuestion(19, "ERP mainly helps in", ["A. Data integration", "B. Deleting data", "C. Gaming", "D. Entertainment"], "A");
+        addQuestion(20, "Which department commonly uses ERP", ["A. Sports", "B. Gaming", "C. Finance", "D. Music"], "C");
+        addQuestion(21, "ERP systems use", ["A. Centralized database", "B. Separate notebooks", "C. Paper files only", "D. Manual registers"], "A");
+        addQuestion(22, "ERP improves", ["A. Errors", "B. Confusion", "C. Manual work", "D. Productivity"], "D");
+        addQuestion(23, "Which module handles employees", ["A. Sales", "B. Inventory", "C. HR Module", "D. Production"], "C");
+        addQuestion(24, "ERP provides", ["A. Real-time information", "B. Old data only", "C. No data", "D. Random data"], "A");
+        addQuestion(25, "ERP helps managers in", ["A. Drawing", "B. Cooking", "C. Decision making", "D. Driving"], "C");
+        addQuestion(26, "Inventory in ERP deals with", ["A. Stock management", "B. Music files", "C. Video editing", "D. Gaming"], "A");
+        addQuestion(27, "ERP reduces", ["A. Integration", "B. Automation", "C. Data duplication", "D. Communication"], "C");
+        addQuestion(28, "ERP implementation requires", ["A. Planning", "B. No preparation", "C. Ignoring staff", "D. Random setup"], "A");
+        addQuestion(29, "ERP connects", ["A. Different departments", "B. Different games", "C. Different movies", "D. Different songs"], "A");
+        addQuestion(30, "ERP systems are widely used in", ["A. Manufacturing industries", "B. Sports clubs only", "C. Movie theaters only", "D. Gaming centers"], "A");
+        addQuestion(31, "ISO stands for:", ["A. Industrial System Organization", "B. Indian Standard Organization", "C. International Standard Office", "D. International Organization for Standardization"], "D");
+        addQuestion(32, "The main aim of ISO standards is to:", ["A. Ensure quality and standardization", "B. Increase product prices", "C. Reduce production", "D. Promote advertising"], "A");
+        addQuestion(33, "ISO certification helps organizations to:", ["A. Stop production", "B. Improve product quality", "C. Avoid customers", "D. Increase waste"], "B");
+        addQuestion(34, "ISO standards are recognized:", ["A. Internationally", "B. Only in India", "C. Only in Europe", "D. Only in Asia"], "A");
+        addQuestion(35, "ISO helps companies to:", ["A. Ignore quality control", "B. Reduce product quality", "C. Avoid documentation", "D. Improve customer satisfaction"], "D");
+        addQuestion(36, "Which ISO standard is related to quality management?", ["A. ISO 9001", "B. ISO 14000", "C. ISO 22000", "D. ISO 27001"], "A");
+        addQuestion(37, "ISO certification improves:", ["A. Company losses", "B. Company confusion", "C. Company credibility", "D. Company complaints"], "C");
+        addQuestion(38, "ISO helps in:", ["A. Standardizing processes", "B. Increasing errors", "C. Reducing efficiency", "D. Avoiding procedures"], "A");
+        addQuestion(39, "ISO standards help in:", ["A. International trade", "B. Stopping exports", "C. Reducing competition", "D. Limiting business"], "A");
+        addQuestion(40, "ISO certification requires:", ["A. No documentation", "B. Proper documentation", "C. Random processes", "D. Ignoring procedures"], "B");
+        addQuestion(41, "ISO improves:", ["A. Operational efficiency", "B. Production delays", "C. Customer complaints", "D. Waste generation"], "A");
+        addQuestion(42, "ISO helps organizations to:", ["A. Produce random quality", "B. Maintain consistent quality", "C. Avoid inspections", "D. Ignore standards"], "B");
+        addQuestion(43, "ISO certification may lead to:", ["A. Better market opportunities", "B. Business closure", "C. Reduced trust", "D. Lower quality"], "A");
+        addQuestion(44, "ISO implementation promotes:", ["A. Random management", "B. Process confusion", "C. Continuous improvement", "D. Product rejection"], "C");
+        addQuestion(45, "The main purpose of ISO quality standards is to:", ["A. Increase paperwork", "B. Ensure consistent quality of products and services", "C. Increase production cost", "D. Reduce customer satisfaction"], "B");
+        addQuestion(46, "ISO 9001 mainly focuses on:", ["A. Quality Management Systems", "B. Environmental Management", "C. Food Safety", "D. Energy Management"], "A");
+        addQuestion(47, "Implementing ISO standards helps organizations to:", ["A. Improve credibility and customer trust", "B. Increase product defects", "C. Ignore customer needs", "D. Reduce efficiency"], "A");
+        addQuestion(48, "ISO certification indicates that a company:", ["A. Avoids quality checks", "B. Produces only cheap products", "C. Follows internationally recognized quality standards", "D. Works without procedures"], "C");
+        addQuestion(49, "Which ISO standard is related to environmental management?", ["A. ISO 9001", "B. ISO 14001", "C. ISO 22000", "D. ISO 45001"], "B");
+        addQuestion(50, "ISO standards help organizations to:", ["A. Increase confusion", "B. Standardize processes", "C. Avoid documentation", "D. Reduce productivity"], "B");
+        addQuestion(51, "One major benefit of ISO certification is:", ["A. Higher errors", "B. More waste", "C. Better market opportunities", "D. Lower efficiency"], "C");
+        addQuestion(52, "ISO standards promote:", ["A. Continuous improvement", "B. Process delays", "C. Poor management", "D. Higher defects"], "A");
+        addQuestion(53, "ISO 9001 certification mainly improves:", ["A. Quality management practices", "B. Employee salary", "C. Advertising strategy", "D. Building design"], "A");
+        addQuestion(54, "ISO standards help in:", ["A. Increasing complaints", "B. Ignoring customer feedback", "C. Reducing product reliability", "D. Meeting customer requirements"], "D");
+        addQuestion(55, "Organizations implement ISO standards to:", ["A. Improve efficiency and quality", "B. Increase waste", "C. Decrease productivity", "D. Avoid audits"], "A");
+        addQuestion(56, "ISO certification can improve:", ["A. International trade opportunities", "B. Product failures", "C. Customer dissatisfaction", "D. Production errors"], "A");
+        addQuestion(57, "The importance of ISO standards includes:", ["A. Improved customer satisfaction", "B. Increased defects", "C. Lower quality", "D. More process variation"], "A");
+        addQuestion(58, "ISO standards encourage organizations to:", ["A. Document and control processes", "B. Ignore procedures", "C. Avoid training", "D. Reduce monitoring"], "A");
+        addQuestion(59, "Optimization techniques are mainly used to:", ["A. Increase waste", "B. Use resources efficiently", "C. Reduce product quality", "D. Increase defects"], "B");
+        addQuestion(60, "Waste minimization primarily focuses on:", ["A. Increasing production cost", "B. Reducing unnecessary resource usage", "C. Increasing waste generation", "D. Ignoring environmental impact"], "B");
+        addQuestion(61, "Which method is commonly used to reduce waste in manufacturing?", ["A. Lean manufacturing", "B. Random production", "C. Overproduction", "D. Unplanned maintenance"], "A");
+        addQuestion(62, "Optimization helps organizations to:", ["A. Maximize efficiency and minimize cost", "B. Increase errors", "C. Increase waste", "D. Reduce productivity"], "A");
+        addQuestion(63, "Which technique focuses on eliminating non‑value‑added activities?", ["A. Guesswork", "B. Trial and error", "C. Random sampling", "D. Lean technique"], "D");
+        addQuestion(64, "The 3R principle used in waste minimization stands for:", ["A. Reduce, Reuse, Recycle", "B. Read, Write, Record", "C. Repair, Replace, Remove", "D. Run, Rest, Restart"], "A");
+        addQuestion(65, "Which of the following helps identify areas of waste in a process?", ["A. Process analysis", "B. Ignoring data", "C. Increasing inventory", "D. Reducing inspection"], "A");
+        addQuestion(66, "Optimization techniques are widely used in:", ["A. Music industry only", "B. Sports only", "C. Engineering and management", "D. Agriculture only"], "C");
+        addQuestion(67, "Waste minimization contributes to:", ["A. Environmental protection", "B. Higher pollution", "C. Increased waste disposal", "D. Resource depletion"], "A");
+        addQuestion(68, "Which technique helps improve process efficiency?", ["A. Continuous improvement", "B. Process delay", "C. Overproduction", "D. Ignoring defects"], "A");
+        addQuestion(69, "Reducing material waste in production mainly helps to:", ["A. Increase production cost", "B. Save resources and cost", "C. Increase pollution", "D. Reduce efficiency"], "B");
+        addQuestion(70, "Optimization in operations helps to:", ["A. Use minimum input for maximum output", "B. Increase input unnecessarily", "C. Increase idle time", "D. Decrease productivity"], "A");
+        addQuestion(71, "Which concept focuses on ongoing improvement in processes?", ["A. Kaizen", "B. Stagnation", "C. Random control", "D. Trial process"], "A");
+        addQuestion(72, "Waste minimization is important for:", ["A. Ignoring environmental issues", "B. Increasing landfill waste", "C. Sustainable development", "D. Increasing defects"], "C");
+        addQuestion(73, "Optimization techniques help organizations to achieve:", ["A. Better productivity and efficiency", "B. Lower productivity", "C. More waste generation", "D. Higher process variability"], "A");
+        addQuestion(74, "Quality management tools are mainly used to:", ["A. Increase employee salary", "B. Improve product and process quality", "C. Reduce working hours", "D. Increase office space"], "B");
+        addQuestion(75, "Which of the following is a basic quality management tool?", ["A. Histogram", "B. Balance Sheet", "C. Profit Statement", "D. Cash Flow"], "A");
+        addQuestion(76, "The main purpose of quality tools is to:", ["A. Replace employees", "B. Increase company profits only", "C. Identify and solve problems", "D. Reduce marketing cost"], "C");
+        addQuestion(77, "Which tool is used to identify the root cause of a problem?", ["A. Fishbone Diagram", "B. Bar Chart", "C. Line Graph", "D. Pie Chart"], "A");
+        addQuestion(78, "Pareto chart is based on which principle?", ["A. 50–50 rule", "B. 80–20 rule", "C. 60–40 rule", "D. 70–30 rule"], "B");
+        addQuestion(79, "Which quality tool helps in studying data distribution?", ["A. Histogram", "B. Flowchart", "C. Check Sheet", "D. Scatter Diagram"], "A");
+        addQuestion(80, "A check sheet is mainly used for:", ["A. Writing reports", "B. Advertising", "C. Planning finance", "D. Collecting and recording data"], "D");
+        addQuestion(81, "Which tool shows the relationship between two variables?", ["A. Scatter Diagram", "B. Histogram", "C. Control Chart", "D. Flowchart"], "A");
+        addQuestion(82, "Control charts are mainly used for:", ["A. Monitoring process variation", "B. Increasing sales", "C. Improving employee attendance", "D. Cost reduction"], "A");
+        addQuestion(83, "Which tool helps in understanding the sequence of steps in a process?", ["A. Pareto Chart", "B. Histogram", "C. Flowchart", "D. Control Chart"], "C");
+        addQuestion(84, "Quality management tools help organizations to:", ["A. Reduce defects", "B. Increase errors", "C. Delay production", "D. Increase waste"], "A");
+        addQuestion(85, "Which of the following is one of the Seven Basic Quality Tools?", ["A. Check Sheet", "B. Income Statement", "C. Payroll Sheet", "D. Balance Sheet"], "A");
+        addQuestion(86, "Quality tools help in decision making because they:", ["A. Use guesses", "B. Use data and facts", "C. Ignore problems", "D. Avoid analysis"], "B");
+        addQuestion(87, "The main benefit of using quality management tools is:", ["A. Improved customer satisfaction", "B. Higher taxes", "C. Increased complaints", "D. Reduced efficiency"], "A");
+        addQuestion(88, "Quality management tools are widely used in:", ["A. Manufacturing and service industries", "B. Sports only", "C. Agriculture only", "D. Entertainment only"], "A");
+        addQuestion(89, "Supply chain management refers to:", ["A. Only accounting activities", "B. Only manufacturing products", "C. Only marketing products", "D. Managing flow of goods from supplier to customer"], "D");
+        addQuestion(90, "Logistics mainly deals with:", ["A. Transportation and storage of goods", "B. Product design", "C. Employee recruitment", "D. Advertising"], "A");
+        addQuestion(91, "An effective supply chain helps to:", ["A. Reduce costs and improve efficiency", "B. Increase delays", "C. Reduce product quality", "D. Ignore customer demand"], "A");
+        addQuestion(92, "Supply chain management connects:", ["A. Only retailers", "B. Only suppliers", "C. Suppliers, manufacturers, distributors, and customers", "D. Only customers"], "C");
+        addQuestion(93, "Logistics includes:", ["A. Transportation, warehousing, and distribution", "B. Machine design", "C. Accounting", "D. Employee training"], "A");
+        addQuestion(94, "One major goal of supply chain management is:", ["A. Customer satisfaction", "B. Production delays", "C. Higher waste", "D. Lower efficiency"], "A");
+        addQuestion(95, "Warehouse management is part of:", ["A. Human resource management", "B. Product design", "C. Logistics management", "D. Financial management"], "C");
+        addQuestion(96, "Efficient logistics helps in:", ["A. Timely delivery of products", "B. Late delivery", "C. Product loss", "D. Reduced service quality"], "A");
+        addQuestion(97, "Supply chain coordination improves:", ["A. Confusion", "B. Information sharing", "C. Production errors", "D. Communication gaps"], "B");
+        addQuestion(98, "Inventory management in supply chain helps to:", ["A. Maintain optimal stock levels", "B. Eliminate stock control", "C. Increase waste", "D. Ignore demand"], "A");
+        addQuestion(99, "Transportation is important in logistics because it:", ["A. Moves goods from one place to another", "B. Stops product movement", "C. Reduces distribution", "D. Avoids delivery"], "A");
+        addQuestion(100, "Supply chain management helps companies to:", ["A. Reduce communication", "B. Increase operational problems", "C. Improve operational efficiency", "D. Avoid planning"], "C");
+        addQuestion(101, "Good logistics management reduces:", ["A. Delivery time", "B. Customer satisfaction", "C. Product availability", "D. Market reach"], "A");
+        addQuestion(102, "Information technology in supply chain helps to:", ["A. Track goods and information flow", "B. Stop communication", "C. Reduce data availability", "D. Ignore operations"], "A");
+        addQuestion(103, "Supply chain and logistics are important for:", ["A. Reducing trade", "B. Stopping production", "C. Smooth movement of goods and services", "D. Avoiding customers"], "C");
+        addQuestion(104, "Marketing techniques are used to:", ["A. Promote products and services", "B. Stop production", "C. Reduce customers", "D. Avoid sales"], "A");
+        addQuestion(105, "The main goal of marketing is to:", ["A. Satisfy customer needs", "B. Increase complaints", "C. Reduce product quality", "D. Ignore market demand"], "A");
+        addQuestion(106, "Marketing techniques help companies to:", ["A. Reduce awareness", "B. Increase sales", "C. Avoid competition", "D. Decrease profits"], "B");
+        addQuestion(107, "Advertising is a type of:", ["A. Marketing technique", "B. Manufacturing process", "C. Accounting method", "D. Production method"], "A");
+        addQuestion(108, "Marketing research helps in:", ["A. Understanding customer needs", "B. Reducing product variety", "C. Ignoring feedback", "D. Stopping promotion"], "A");
+        addQuestion(109, "Effective marketing improves:", ["A. Customer dissatisfaction", "B. Company confusion", "C. Product failure", "D. Brand recognition"], "D");
+        addQuestion(110, "Digital marketing includes:", ["A. Social media promotion", "B. Machine maintenance", "C. Product assembly", "D. Warehouse storage"], "A");
+        addQuestion(111, "Marketing techniques help businesses to:", ["A. Reach target customers", "B. Avoid customers", "C. Reduce communication", "D. Limit market reach"], "A");
+        addQuestion(112, "Which of the following is a marketing tool?", ["A. Machining", "B. Welding", "C. Promotion", "D. Casting"], "C");
+        addQuestion(113, "Marketing helps in:", ["A. Building customer relationships", "B. Breaking relationships", "C. Ignoring customers", "D. Reducing trust"], "A");
+        addQuestion(114, "Market segmentation means:", ["A. Dividing market into groups", "B. Closing markets", "C. Ignoring customers", "D. Reducing products"], "A");
+        addQuestion(115, "Promotion is part of:", ["A. Marketing mix", "B. Production planning", "C. Machine design", "D. Inventory repair"], "A");
+        addQuestion(116, "Good marketing strategies lead to:", ["A. Lower demand", "B. Business failure", "C. Business growth", "D. Market loss"], "C");
+        addQuestion(117, "Marketing techniques help companies to:", ["A. Compete effectively", "B. Avoid competition", "C. Reduce profits", "D. Limit growth"], "A");
+        addQuestion(118, "Marketing communication includes:", ["A. Advertising and promotion", "B. Machine repair", "C. Product assembly", "D. Material storage"], "A");
+        addQuestion(119, "In marketing, needs refer to:", ["A. Luxury products", "B. Basic human requirements", "C. Advertisements", "D. Company profits"], "B");
+        addQuestion(120, "Wants are:", ["A. Needs shaped by culture and personality", "B. Basic survival requirements", "C. Company expenses", "D. Manufacturing tools"], "A");
+        addQuestion(121, "Desires in marketing mean:", ["A. Strong feelings to obtain specific products", "B. Production planning", "C. Machine operation", "D. Inventory storage"], "A");
+        addQuestion(122, "Food, water, and shelter are examples of:", ["A. Promotions", "B. Wants", "C. Desires", "D. Needs"], "D");
+        addQuestion(123, "A smartphone preferred by a customer is an example of:", ["A. Want", "B. Need", "C. Desire", "D. Production"], "A");
+        addQuestion(124, "Desires are usually influenced by:", ["A. Personal preferences and emotions", "B. Machine capacity", "C. Factory layout", "D. Accounting rules"], "A");
+        addQuestion(125, "Understanding needs helps companies to:", ["A. Develop useful products", "B. Reduce quality", "C. Avoid customers", "D. Stop marketing"], "A");
+        addQuestion(126, "Marketing mainly focuses on:", ["A. Stopping production", "B. Satisfying customer needs and wants", "C. Avoiding competition", "D. Reducing profits"], "B");
+        addQuestion(127, "Which concept is the most basic requirement?", ["A. Need", "B. Want", "C. Desire", "D. Demand"], "A");
+        addQuestion(128, "Needs, wants, and desires help marketers to:", ["A. Understand consumer behavior", "B. Ignore customers", "C. Reduce advertising", "D. Stop research"], "A");
+        addQuestion(129, "Companies analyze needs to:", ["A. Avoid markets", "B. Reduce product variety", "C. Ignore feedback", "D. Design better products and services"], "D");
+        addQuestion(130, "Wants become demands when:", ["A. Customers have purchasing power", "B. Customers complain", "C. Products are unavailable", "D. Companies close"], "A");
+        addQuestion(131, "Understanding customer desires helps businesses to:", ["A. Create attractive products", "B. Reduce innovation", "C. Stop marketing", "D. Ignore customers"], "A");
+        addQuestion(132, "Needs, wants, and desires are important because they:", ["A. Reduce profits", "B. Stop production planning", "C. Guide marketing strategies", "D. Avoid competition"], "C");
+        addQuestion(133, "Successful marketing begins with:", ["A. Identifying customer needs", "B. Ignoring customer feedback", "C. Reducing product quality", "D. Stopping research"], "A");
+        addQuestion(134, "Traditional marketing mainly uses:", ["A. TV, radio, newspapers", "B. Social media ads", "C. Email campaigns", "D. Search engine ads"], "A");
+        addQuestion(135, "Digital marketing mainly uses:", ["A. Internet and online platforms", "B. Billboards only", "C. Newspapers only", "D. Radio only"], "A");
+        addQuestion(136, "Which is an example of traditional marketing?", ["A. Instagram marketing", "B. Google Ads", "C. Newspaper advertisement", "D. Email marketing"], "C");
+        addQuestion(137, "Which is an example of digital marketing?", ["A. Social media marketing", "B. Pamphlets", "C. Billboards", "D. Magazines"], "A");
+        addQuestion(138, "Traditional marketing generally has:", ["A. Limited audience targeting", "B. Precise targeting", "C. Real-time analytics", "D. Instant feedback"], "A");
+        addQuestion(139, "Digital marketing allows:", ["A. Only local reach", "B. Global reach through internet", "C. No customer interaction", "D. Limited communication"], "B");
+        addQuestion(140, "Which platform is commonly used in digital marketing?", ["A. Facebook", "B. Newspaper", "C. Radio", "D. Magazine"], "A");
+        addQuestion(141, "One advantage of digital marketing is:", ["A. Real-time performance tracking", "B. No data available", "C. Higher printing cost", "D. Limited feedback"], "A");
+        addQuestion(142, "Billboards and hoardings are examples of:", ["A. Email marketing", "B. Digital marketing", "C. Online marketing", "D. Traditional marketing"], "D");
+        addQuestion(143, "SEO stands for:", ["A. Search Engine Optimization", "B. Social Engine Optimization", "C. Search Email Operation", "D. System Engine Operation"], "A");
+        addQuestion(144, "Email marketing is a type of:", ["A. Digital marketing", "B. Traditional marketing", "C. Offline marketing", "D. Print marketing"], "A");
+        addQuestion(145, "Traditional marketing communication is usually:", ["A. Two-way instant communication", "B. One-way communication", "C. Interactive messaging", "D. Real-time chat"], "B");
+        addQuestion(146, "Digital marketing helps businesses to:", ["A. Target specific audiences", "B. Avoid customers", "C. Reduce online presence", "D. Stop promotion"], "A");
+        addQuestion(147, "Examples of digital marketing include:", ["A. Social media and websites", "B. Radio and TV", "C. Billboards and banners", "D. Newspapers and magazines"], "A");
+        addQuestion(148, "Both traditional and digital marketing aim to:", ["A. Promote products and services", "B. Stop production", "C. Reduce sales", "D. Avoid customers"], "A");
+        addQuestion(149, "Supply chain management mainly coordinates:", ["A. Only factories", "B. Only customers", "C. Suppliers, manufacturers, distributors, and customers", "D. Only transporters"], "C");
+        addQuestion(150, "One major component of supply chain management is:", ["A. Procurement", "B. Painting", "C. Welding", "D. Casting"], "A");
+        addQuestion(151, "Procurement in supply chain refers to:", ["A. Purchasing raw materials", "B. Selling finished goods", "C. Advertising products", "D. Employee hiring"], "A");
+        addQuestion(152, "Production in supply chain management involves:", ["A. Storing data", "B. Transporting goods", "C. Advertising goods", "D. Manufacturing goods"], "D");
+        addQuestion(153, "Inventory management means:", ["A. Controlling stock levels", "B. Ignoring stock", "C. Stopping production", "D. Reducing quality"], "A");
+        addQuestion(154, "Distribution in supply chain refers to:", ["A. Accounting work", "B. Designing products", "C. Delivering products to customers", "D. Machine maintenance"], "C");
+        addQuestion(155, "Logistics management mainly focuses on:", ["A. Transportation and warehousing", "B. Product design", "C. Financial planning", "D. Employee training"], "A");
+        addQuestion(156, "Warehousing in logistics means:", ["A. Storage of goods", "B. Product marketing", "C. Employee recruitment", "D. Machine testing"], "A");
+        addQuestion(157, "Transportation helps supply chain by:", ["A. Moving goods between locations", "B. Stopping product flow", "C. Reducing availability", "D. Avoiding delivery"], "A");
+        addQuestion(158, "Information flow in supply chain helps in:", ["A. Stopping communication", "B. Sharing data among partners", "C. Reducing planning", "D. Avoiding coordination"], "B");
+        addQuestion(159, "Customer service in supply chain ensures:", ["A. Customer satisfaction", "B. Customer complaints", "C. Product rejection", "D. Poor delivery"], "A");
+        addQuestion(160, "Demand forecasting helps supply chain to:", ["A. Predict future demand", "B. Stop production", "C. Ignore customers", "D. Avoid planning"], "A");
+        addQuestion(161, "Supplier management involves:", ["A. Avoiding procurement", "B. Ignoring suppliers", "C. Maintaining relationships with suppliers", "D. Stopping purchases"], "C");
+        addQuestion(162, "Efficient logistics leads to:", ["A. Timely delivery of products", "B. Delayed shipments", "C. Product losses", "D. Reduced availability"], "A");
+        addQuestion(163, "All supply chain components work together to:", ["A. Stop business operations", "B. Ensure smooth flow of goods", "C. Reduce customer satisfaction", "D. Avoid coordination"], "B");
+        addQuestion(164, "Event management refers to:", ["A. Planning and organizing events", "B. Manufacturing products", "C. Machine maintenance", "D. Accounting process"], "A");
+        addQuestion(165, "The first step in event planning is:", ["A. Setting objectives", "B. Closing the event", "C. Sending feedback", "D. Cleaning the venue"], "A");
+        addQuestion(166, "Budget planning in events helps to:", ["A. Control expenses", "B. Increase confusion", "C. Avoid planning", "D. Ignore costs"], "A");
+        addQuestion(167, "Selecting a venue is part of:", ["A. Inventory control", "B. Machine design", "C. Production process", "D. Event planning"], "D");
+        addQuestion(168, "Invitations and promotion are related to:", ["A. Event marketing", "B. Machine operation", "C. Quality testing", "D. Accounting"], "A");
+        addQuestion(169, "Which aspect deals with food and beverages in events?", ["A. Catering", "B. Logistics", "C. Finance", "D. Security"], "A");
+        addQuestion(170, "Managing equipment and materials is part of:", ["A. Advertising", "B. Cooking", "C. Logistics", "D. Accounting"], "C");
+        addQuestion(171, "Event scheduling refers to:", ["A. Planning the timeline of activities", "B. Closing the venue", "C. Ignoring time", "D. Random planning"], "A");
+        addQuestion(172, "Safety arrangements in events include:", ["A. Ignoring risks", "B. Security management", "C. Reducing staff", "D. Avoiding planning"], "B");
+        addQuestion(173, "Feedback after an event helps in:", ["A. Improving future events", "B. Stopping events", "C. Avoiding evaluation", "D. Ignoring results"], "A");
+        addQuestion(174, "Which factor is important for successful events?", ["A. Proper coordination", "B. No communication", "C. Random decisions", "D. Ignoring planning"], "A");
+        addQuestion(175, "Event promotion can be done through:", ["A. Inventory control", "B. Machine repair", "C. Factory layout", "D. Social media and advertising"], "D");
+        addQuestion(176, "Managing guests and participants is part of:", ["A. Guest management", "B. Production planning", "C. Machining", "D. Packaging"], "A");
+        addQuestion(177, "Risk management in events helps to:", ["A. Prevent possible problems", "B. Increase risks", "C. Ignore safety", "D. Avoid planning"], "A");
+        addQuestion(178, "Successful event management requires:", ["A. Planning, organizing, and coordination", "B. No preparation", "C. Random decisions", "D. Ignoring responsibilities"], "A");
+        addQuestion(179, "Human Resource Management (HRM) refers to:", ["A. Managing finances", "B. Managing machines", "C. Managing employees in an organization", "D. Managing products"], "C");
+        addQuestion(180, "The main objective of HRM is to:", ["A. Improve employee performance", "B. Reduce workforce", "C. Stop training", "D. Avoid communication"], "A");
+        addQuestion(181, "Recruitment in HRM means:", ["A. Producing goods", "B. Firing employees", "C. Promoting products", "D. Hiring new employees"], "D");
+        addQuestion(182, "Training and development in HRM help to:", ["A. Improve employee skills", "B. Reduce knowledge", "C. Increase errors", "D. Avoid learning"], "A");
+        addQuestion(183, "Performance appraisal is used to:", ["A. Evaluate employee performance", "B. Stop employee work", "C. Reduce salaries", "D. Ignore employees"], "A");
+        addQuestion(184, "HRM helps organizations to:", ["A. Utilize human resources effectively", "B. Ignore employees", "C. Reduce efficiency", "D. Avoid planning"], "A");
+        addQuestion(185, "Employee motivation leads to:", ["A. Lower efficiency", "B. Higher productivity", "C. More conflicts", "D. Reduced output"], "B");
+        addQuestion(186, "Compensation management deals with:", ["A. Employee salaries and benefits", "B. Machine maintenance", "C. Product marketing", "D. Transport management"], "A");
+        addQuestion(187, "Employee relations focus on:", ["A. Ignoring staff", "B. Increasing conflicts", "C. Maintaining good employer-employee relationships", "D. Stopping communication"], "C");
+        addQuestion(188, "HR planning helps organizations to:", ["A. Determine workforce needs", "B. Reduce planning", "C. Avoid recruitment", "D. Ignore employees"], "A");
+        addQuestion(189, "A safe working environment helps to:", ["A. Increase accidents", "B. Improve employee satisfaction", "C. Reduce morale", "D. Create conflicts"], "B");
+        addQuestion(190, "Training programs help employees to:", ["A. Develop new skills", "B. Forget knowledge", "C. Avoid responsibilities", "D. Reduce productivity"], "A");
+        addQuestion(191, "One major benefit of HRM is:", ["A. Poor communication", "B. Lower productivity", "C. Better organizational performance", "D. Business failure"], "C");
+        addQuestion(192, "HRM plays an important role in:", ["A. Employee development", "B. Machine production", "C. Product packaging", "D. Transport management"], "A");
+        addQuestion(193, "Effective HRM contributes to:", ["A. Organizational success", "B. Business decline", "C. Employee dissatisfaction", "D. Reduced growth"], "A");
+        addQuestion(194, "Recruitment refers to:", ["A. Attracting candidates for a job", "B. Firing employees", "C. Promoting products", "D. Manufacturing goods"], "A");
+        addQuestion(195, "Internal recruitment means:", ["A. Hiring customers", "B. Hiring from outside companies", "C. Hiring from within the organization", "D. Hiring suppliers"], "C");
+        addQuestion(196, "External recruitment sources include:", ["A. Job portals and advertisements", "B. Internal promotions only", "C. Employee transfers", "D. Department reshuffling"], "A");
+        addQuestion(197, "Campus recruitment is commonly used to hire:", ["A. Customers", "B. Retired employees", "C. Suppliers", "D. Fresh graduates"], "D");
+        addQuestion(198, "Selection refers to:", ["A. Choosing the best candidate", "B. Advertising jobs", "C. Training employees", "D. Promoting products"], "A");
+        addQuestion(199, "An interview is a method of:", ["A. Employee selection", "B. Product marketing", "C. Machine testing", "D. Inventory control"], "A");
+        addQuestion(200, "A written test during hiring is used to:", ["A. Increase production", "B. Assess candidate knowledge", "C. Promote products", "D. Improve machines"], "B");
+        addQuestion(201, "Employee training aims to:", ["A. Improve employee skills", "B. Reduce employee knowledge", "C. Increase errors", "D. Stop learning"], "A");
+        addQuestion(202, "On-the-job training means:", ["A. Training through books only", "B. Training outside the workplace", "C. Learning while working", "D. Training through advertising"], "C");
+        addQuestion(203, "Off-the-job training occurs:", ["A. Outside the workplace", "B. At the production line", "C. Inside machines", "D. During product sales"], "A");
+        addQuestion(204, "Orientation training is given to:", ["A. Retired employees", "B. New employees", "C. Customers", "D. Suppliers"], "B");
+        addQuestion(205, "Recruitment and selection help organizations to:", ["A. Hire suitable employees", "B. Reduce workforce quality", "C. Avoid hiring", "D. Ignore employees"], "A");
+        addQuestion(206, "Training programs improve:", ["A. Employee performance", "B. Employee errors", "C. Employee dissatisfaction", "D. Employee absenteeism"], "A");
+        addQuestion(207, "One benefit of proper recruitment is:", ["A. Reduced growth", "B. Lower efficiency", "C. More confusion", "D. Better organizational productivity"], "D");
+        addQuestion(208, "Effective training leads to:", ["A. Improved organizational performance", "B. Increased mistakes", "C. Reduced knowledge", "D. Employee dissatisfaction"], "A");
+        addQuestion(209, "Which component of supply chain deals with purchasing raw materials?", ["A. Finance", "B. Marketing", "C. Procurement", "D. Advertising"], "C");
+        addQuestion(210, "Manufacturing in supply chain refers to:", ["A. Producing goods", "B. Transporting goods", "C. Selling products", "D. Advertising services"], "A");
+        addQuestion(211, "Inventory management focuses on:", ["A. Ignoring stock", "B. Maintaining stock levels", "C. Reducing customers", "D. Stopping production"], "B");
+        addQuestion(212, "Transportation in logistics means:", ["A. Movement of goods", "B. Designing products", "C. Recruiting employees", "D. Preparing accounts"], "A");
+        addQuestion(213, "Warehousing is related to:", ["A. Storage of goods", "B. Product promotion", "C. Machine maintenance", "D. Accounting work"], "A");
+        addQuestion(214, "Distribution in supply chain refers to:", ["A. Purchasing materials", "B. Producing goods", "C. Delivering goods to customers", "D. Advertising"], "C");
+        addQuestion(215, "Information flow in supply chain helps to:", ["A. Share data between partners", "B. Stop communication", "C. Reduce planning", "D. Ignore customers"], "A");
+        addQuestion(216, "Demand forecasting helps organizations to:", ["A. Predict future product demand", "B. Stop production", "C. Ignore customers", "D. Avoid planning"], "A");
+        addQuestion(217, "Supplier management focuses on:", ["A. Ignoring suppliers", "B. Maintaining supplier relationships", "C. Avoiding purchases", "D. Stopping production"], "B");
+        addQuestion(218, "Customer service in logistics ensures:", ["A. Customer satisfaction", "B. Customer complaints", "C. Delivery delays", "D. Poor service"], "A");
+        addQuestion(219, "A key goal of supply chain management is:", ["A. Avoiding customers", "B. Reducing efficiency", "C. Stopping trade", "D. Efficient product flow"], "D");
+        addQuestion(220, "Packaging in logistics helps to:", ["A. Protect products during transport", "B. Damage products", "C. Reduce safety", "D. Ignore delivery"], "A");
+        addQuestion(221, "Order processing in supply chain means:", ["A. Handling customer orders", "B. Stopping orders", "C. Ignoring customers", "D. Reducing demand"], "A");
+        addQuestion(222, "Efficient logistics management results in:", ["A. Late shipments", "B. Timely delivery", "C. Product shortages", "D. Customer dissatisfaction"], "B");
+        addQuestion(223, "All supply chain components work together to:", ["A. Ensure smooth movement of goods", "B. Stop product flow", "C. Reduce business efficiency", "D. Avoid planning"], "A");
+        addQuestion(224, "A successful supervisor should have:", ["A. Poor planning", "B. No communication", "C. Leadership skills", "D. Lack of knowledge"], "C");
+        addQuestion(225, "Effective communication helps a supervisor to:", ["A. Guide employees properly", "B. Create confusion", "C. Ignore workers", "D. Stop interaction"], "A");
+        addQuestion(226, "Decision‑making ability is important for supervisors because it:", ["A. Reduces efficiency", "B. Creates delays", "C. Avoids responsibility", "D. Helps solve problems quickly"], "D");
+        addQuestion(227, "A good supervisor should be:", ["A. Responsible and accountable", "B. Careless", "C. Unorganized", "D. Unreliable"], "A");
+        addQuestion(228, "Technical knowledge helps supervisors to:", ["A. Ignore production", "B. Understand work processes", "C. Avoid tasks", "D. Reduce efficiency"], "B");
+        addQuestion(229, "Motivation by a supervisor helps employees to:", ["A. Increase productivity", "B. Decrease work quality", "C. Stop working", "D. Create conflicts"], "A");
+        addQuestion(230, "A successful supervisor should maintain:", ["A. Poor communication", "B. Frequent conflicts", "C. Good relations with workers", "D. Lack of cooperation"], "C");
+        addQuestion(231, "Problem‑solving skill helps supervisors to:", ["A. Handle workplace issues", "B. Ignore problems", "C. Delay decisions", "D. Avoid responsibility"], "A");
+        addQuestion(232, "Planning ability helps supervisors to:", ["A. Create confusion", "B. Organize work effectively", "C. Ignore deadlines", "D. Reduce productivity"], "B");
+        addQuestion(233, "A supervisor should be fair and:", ["A. Impartial in decisions", "B. Biased", "C. Unfair", "D. Careless"], "A");
+        addQuestion(234, "Teamwork promoted by supervisors leads to:", ["A. Lower productivity", "B. More conflicts", "C. Better work performance", "D. Employee dissatisfaction"], "C");
+        addQuestion(235, "A successful supervisor should be:", ["A. Disciplined", "B. Irresponsible", "C. Unpunctual", "D. Careless"], "A");
+        addQuestion(236, "Supervisors should encourage:", ["A. Employee participation", "B. Employee silence", "C. Employee conflicts", "D. Employee complaints"], "A");
+        addQuestion(237, "A positive attitude of a supervisor helps to:", ["A. Reduce morale", "B. Create stress", "C. Improve workplace environment", "D. Cause confusion"], "C");
+        addQuestion(238, "The main role of a supervisor is to:", ["A. Stop production", "B. Ignore employees", "C. Avoid responsibilities", "D. Guide and manage workers"], "D");
+
+        // ============= END OF 238 QUESTIONS =============
+
+        let currentIndex = 0;
+
+        function loadSavedAnswers() {
+            const saved = localStorage.getItem('mcqAnswers238');
+            if(saved) {
+                const answers = JSON.parse(saved);
+                questions.forEach((q, idx) => {
+                    if(answers[idx] !== undefined && answers[idx] !== null) {
+                        q.userAnswer = answers[idx];
+                    }
+                });
+            }
+            updateStats();
+        }
+
+        function saveAnswers() {
+            const answers = questions.map(q => q.userAnswer);
+            localStorage.setItem('mcqAnswers238', JSON.stringify(answers));
+        }
+
+        function displayQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById('questionText').innerHTML = `${currentIndex + 1}. ${q.text}`;
+            document.getElementById('currentQ').innerHTML = currentIndex + 1;
+            
+            const optionsHtml = q.options.map((opt, idx) => {
+                const letter = String.fromCharCode(65 + idx);
+                const isChecked = q.userAnswer === letter;
+                return `
+                    <div class="option ${isChecked ? 'selected' : ''}" onclick="selectOption('${letter}')">
+                        <input type="radio" name="question" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                        <label for="opt_${letter}">${opt}</label>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('optionsContainer').innerHTML = optionsHtml;
+            updateQuestionNav();
+        }
+
+        function selectOption(option) {
+            questions[currentIndex].userAnswer = option;
+            saveAnswers();
+            displayQuestion();
+            updateStats();
+        }
+
+        function nextQuestion() {
+            if(currentIndex < questions.length - 1) {
+                currentIndex++;
+                displayQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if(currentIndex > 0) {
+                currentIndex--;
+                displayQuestion();
+            }
+        }
+
+        function updateStats() {
+            const answered = questions.filter(q => q.userAnswer !== null).length;
+            const correct = questions.filter(q => q.userAnswer === q.correct).length;
+            const percentage = questions.length > 0 ? (correct / questions.length * 100).toFixed(1) : 0;
+            document.getElementById('answeredCount').innerHTML = answered;
+            document.getElementById('scorePercent').innerHTML = percentage;
+        }
+
+        function updateQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = questions.map((q, idx) => {
+                let classes = 'q-num';
+                if(q.userAnswer) classes += ' answered';
+                if(idx === currentIndex) classes += ' current';
+                return `<div class="${classes}" onclick="goToQuestion(${idx})">${idx + 1}</div>`;
+            }).join('');
+        }
+
+        function goToQuestion(index) {
+            currentIndex = index;
+            displayQuestion();
+        }
+
+        function showResults() {
+            const answered = questions.filter(q => q.userAnswer !== null).length;
+            const correct = questions.filter(q => q.userAnswer === q.correct).length;
+            const incorrect = answered - correct;
+            const unanswered = questions.length - answered;
+            const percentage = (correct / questions.length * 100).toFixed(1);
+            
+            const resultArea = document.getElementById('resultArea');
+            resultArea.style.display = 'block';
+            resultArea.innerHTML = `
+                <h3>📊 Your Results</h3>
+                <p>📝 Total Questions: ${questions.length}</p>
+                <p>✅ Answered: ${answered}</p>
+                <p>✓ Correct Answers: ${correct}</p>
+                <p>✗ Incorrect Answers: ${incorrect}</p>
+                <p>⭕ Unanswered: ${unanswered}</p>
+                <p>⭐ Final Score: ${percentage}%</p>
+                <br>
+                <button class="btn-primary" onclick="reviewIncorrect()">🔍 Review Incorrect Questions</button>
+                <button class="btn-secondary" onclick="reviewUnanswered()">❓ Review Unanswered</button>
+                <button class="btn-danger" onclick="resetQuiz()">🔄 Reset All Answers</button>
+            `;
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function reviewIncorrect() {
+            const incorrectIndices = [];
+            questions.forEach((q, idx) => {
+                if(q.userAnswer && q.userAnswer !== q.correct) {
+                    incorrectIndices.push(idx);
+                }
+            });
+            
+            if(incorrectIndices.length > 0) {
+                currentIndex = incorrectIndices[0];
+                displayQuestion();
+                document.getElementById('resultArea').style.display = 'none';
+            } else {
+                alert('🎉 No incorrect answers! Great job!');
+            }
+        }
+
+        function reviewUnanswered() {
+            const unansweredIndices = [];
+            questions.forEach((q, idx) => {
+                if(q.userAnswer === null) {
+                    unansweredIndices.push(idx);
+                }
+            });
+            
+            if(unansweredIndices.length > 0) {
+                currentIndex = unansweredIndices[0];
+                displayQuestion();
+                document.getElementById('resultArea').style.display = 'none';
+            } else {
+                alert('✅ You have answered all questions!');
+            }
+        }
+
+        function resetQuiz() {
+            if(confirm('⚠️ Are you sure you want to reset ALL your answers? This cannot be undone.')) {
+                questions.forEach(q => q.userAnswer = null);
+                localStorage.removeItem('mcqAnswers238');
+                currentIndex = 0;
+                displayQuestion();
+                updateStats();
+                document.getElementById('resultArea').style.display = 'none';
+            }
+        }
+
+        // Initialize
+        document.getElementById('totalQ').innerHTML = questions.length;
+        loadSavedAnswers();
+        displayQuestion();
+    </script>
+</body>
+</html>
